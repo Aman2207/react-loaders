@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const STORAGE_KEY = "theme"; // "light" | "dark"
+const BACKGROUND_KEY = "ui_background_color"; // custom background color
 
 function getSystemTheme() {
   return window.matchMedia &&
@@ -10,6 +11,7 @@ function getSystemTheme() {
 }
 
 export default function useTheme() {
+  const root = document.documentElement;
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved === "light" || saved === "dark" ? saved : getSystemTheme();
@@ -48,11 +50,15 @@ export default function useTheme() {
 
   const setLight = () => {
     localStorage.setItem(STORAGE_KEY, "light");
+    root.style.setProperty("--app-bg", "#ffffff");
+    localStorage.setItem(BACKGROUND_KEY, "#ffffff");
     setTheme("light");
   };
 
   const setDark = () => {
     localStorage.setItem(STORAGE_KEY, "dark");
+    root.style.setProperty("--app-bg", "#1a1a1a");
+    localStorage.setItem(BACKGROUND_KEY, "#1a1a1a");
     setTheme("dark");
   };
 

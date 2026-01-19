@@ -1,9 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   /* Light theme (default) */
   --bg: #ffffff;
   --text: #1a1a1a;
   --border: #e5e7eb;
   --card: #ebebeb;
+  --app-bg: var(--bg); /* fallback to your theme bg */
   
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -49,7 +54,7 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--bg);
+  background: var(--app-bg);
   color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
