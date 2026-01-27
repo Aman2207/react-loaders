@@ -1,0 +1,48 @@
+:root {
+  --dot-size: 16px;
+  --anim-duration: 3.5s;
+  --green-1: #1bf126;
+  --green-2: #028a09;
+}
+
+/* SVG liquid filter */
+.liquid-filter {
+  filter: url(#liquid);
+}
+
+/* dots */
+.liquid-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--green-1), #028a09);
+  animation: animate_v3 var(--anim-duration) ease-in-out infinite;
+  animation-delay: calc(0.2s * var(--i));
+}
+
+/* animation */
+@keyframes animate_v3 {
+  0% {
+    left: 0;
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  50% {
+    left: calc(100% - var(--dot-size));
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  75% {
+    left: calc(100% - var(--dot-size));
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  90% {
+    left: calc(100% - var(--dot-size));
+    opacity: 0;
+    transform: scale(1);
+  }
+}

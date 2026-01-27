@@ -40,7 +40,7 @@ export default function BgColorPicker() {
       <button
         type="button"
         onClick={openPicker}
-        className="inline-flex items-center gap-2 rounded-xl border border-black/15 dark:border-white/15 bg-[var(--bg)] px-4 py-2 text-sm font-semibold transition shadow-md"
+        className="h-9 inline-flex items-center gap-2 rounded-xl border border-black/15 dark:border-white/15 bg-[var(--bg)] px-4 py-2 text-sm font-semibold transition shadow-md"
         title="Change background color"
       >
         <FiDroplet size={18} />
@@ -66,7 +66,7 @@ export default function BgColorPicker() {
       <button
         type="button"
         onClick={() => setColor("")}
-        className={`rounded-xl border border-black/15 dark:border-white/15 bg-[var(--bg)] px-3 py-2 text-sm font-semibold hover:bg-[var(--card)] transition shadow-md`}
+        className={`h-9 rounded-xl border border-black/15 dark:border-white/15 bg-[var(--bg)] px-3 py-2 text-sm font-semibold hover:bg-[var(--card)] transition shadow-md`}
         title="Reset background"
       >
         <RiResetLeftLine size={18}/>

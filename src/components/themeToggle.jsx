@@ -6,19 +6,33 @@ export default function ThemeToggleSegment() {
   const { theme, setLight, setDark } = useTheme();
 
   const baseBtn =
-    "w-1/2 bg-[var(--bg)] flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition " +
-    "border-none focus:outline-none";
+    "h-9 w-9 flex items-center justify-center rounded-xl border border-black/15 dark:border-white/15 bg-[var(--bg)] " +
+    "text-sm font-medium transition focus:outline-none shadow-md";
 
-  const wrap =
-    "inline-flex items-center gap-1 rounded-lg border border-[var(--border)] " +
-    "p-1 shadow-md";
+  // const baseBtn =
+  // "w-1/2 bg-[var(--bg)] flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition " +
+  // "border-none focus:outline-none";
 
-  const activeBtn = "bg-[var(--card)] shadow-sm text-[var(--text)] border border-[var(--border)]";
-  const inactiveBtn = "text-[var(--text)]/80 hover:text-[var(--text)]";
+  // const wrap =
+  //   "inline-flex items-center gap-1 rounded-lg border border-[var(--border)] " +
+  //   "p-1 shadow-md";
+
+  // const activeBtn = "bg-[var(--card)] shadow-sm text-[var(--text)] border border-[var(--border)]";
+  // const inactiveBtn = "text-[var(--text)]/80 hover:text-[var(--text)]";
 
   return (
-    <div className={wrap}>
+    <div className={baseBtn}>
+      {/* Single Button Toggle */}
       <button
+        type="button"
+        onClick={theme === "dark" ? setLight : setDark}
+        title={theme === "dark" ? "Dark" : "Light"}
+      >
+        {theme === "dark" ? <AiFillMoon size={18} /> : <BiSolidSun size={18} />}
+      </button>
+
+      {/* Double Button Toggle */}
+      {/* <button
         type="button"
         onClick={setLight}
         className={`${baseBtn} ${theme === "light" ? activeBtn : inactiveBtn}`}
@@ -36,7 +50,7 @@ export default function ThemeToggleSegment() {
       >
         {theme === "dark" ? <AiFillMoon size={18} /> : <AiOutlineMoon size={18} />}
         <span>Dark</span>
-      </button>
+      </button> */}
     </div>
   );
 }
